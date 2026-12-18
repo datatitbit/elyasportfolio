@@ -50,6 +50,9 @@
   section:nth-of-type(even){background:rgba(255,255,255,.015)}
   h2{font-size:1.4rem;margin:0 0 6px}
   .lead{color:var(--muted);margin:0 0 22px}
+  .group-head{font-size:1.1rem;margin:28px 0 4px;color:var(--ink)}
+  .group-head:first-child{margin-top:0}
+  .group-lead{color:var(--muted);font-size:.9rem;margin:0 0 16px}
   .tier-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700;margin:26px 0 14px}
   .tier-label:first-of-type{margin-top:0}
   .skillgroup{margin-bottom:16px;padding-left:12px;border-left:2px solid var(--line)}
@@ -157,75 +160,109 @@ const DATA = {
     { tier: 3, group: "Digital Marketing & E-commerce", level: "foundational, learning by doing", items: ["Content & newsletter marketing","SEO basics","GA4 & Search Console basics","Ebook store (Payhip)"] },
     { tier: 3, group: "Data Analytics", level: "basic, used to support business decisions", items: ["Excel & Google Sheets","SQL (basic)","Power BI & Power Query (basics)","DAX measures (basic)","Data cleaning","Charts & reporting","Reading performance reports"] }
   ],
-  projects: [
+  projectGroups: [
     {
-      title: "Cyclistic Bike-Share Analysis",
-      outcome: "Turned 790K+ raw ride records into 4 data-backed recommendations for converting casual riders to members.",
-      sub: "Data analytics · Google Data Analytics capstone, completed with guidance",
-      role: "Analyst (course capstone)",
-      tools: ["Power BI","Power Query","DAX","Excel"],
-      action: [
-        "Imported Q1 2019 and Q1 2020 trip files into Power Query as separate queries, because their column names differed.",
-        "Renamed and standardised columns, removed fields not found in both files, and combined the tables with Append Queries.",
-        "Created a ride-length column and removed zero and negative rides, leaving about 791,746 rides.",
-        "Wrote two DAX measures (total rides and average ride length) and built a Power BI page comparing riders by ride length, start hour, station and day of week."
-      ],
-      resultHead: "Casual riders ride longer and mostly on weekends; members ride during commute hours.",
-      resultDetail: "That split led to 4 concrete recommendations, including weekend promotions and campaigns at stations popular with casual riders.",
-      images: [],
-      links: [
-        {label:"Read the report", href:"https://github.com/elyascareers/elyas-project/blob/main/data-analytics/05_Share/Cyclistic_Analysis_Report.md", primary:true},
-        {label:"Project folder", href:"https://github.com/elyascareers/elyas-project/tree/main/data-analytics"}
+      heading: "Projects",
+      lead: "Selected work across data analytics, digital marketing, e-commerce, and no-code AI.",
+      projects: [
+        {
+          title: "Cyclistic Bike-Share Analysis",
+          outcome: "Turned 790K+ raw ride records into 4 data-backed recommendations for converting casual riders to members.",
+          sub: "Data analytics · Google Data Analytics capstone, completed with guidance",
+          role: "Analyst (course capstone)",
+          tools: ["Power BI","Power Query","DAX","Excel"],
+          action: [
+            "Imported Q1 2019 and Q1 2020 trip files into Power Query as separate queries, because their column names differed.",
+            "Renamed and standardised columns, removed fields not found in both files, and combined the tables with Append Queries.",
+            "Created a ride-length column and removed zero and negative rides, leaving about 791,746 rides.",
+            "Wrote two DAX measures (total rides and average ride length) and built a Power BI page comparing riders by ride length, start hour, station and day of week."
+          ],
+          resultHead: "Casual riders ride longer and mostly on weekends; members ride during commute hours.",
+          resultDetail: "That split led to 4 concrete recommendations, including weekend promotions and campaigns at stations popular with casual riders.",
+          images: [],
+          links: [
+            {label:"Read the report", href:"https://github.com/elyascareers/elyas-project/blob/main/data-analytics/05_Share/Cyclistic_Analysis_Report.md", primary:true},
+            {label:"Project folder", href:"https://github.com/elyascareers/elyas-project/tree/main/data-analytics"}
+          ]
+        },
+        {
+          title: "Simple Titbit",
+          outcome: "Building a content + ebook business from zero audience and zero budget — and tracking honestly what is and isn't working.",
+          sub: "Digital marketing & e-commerce · ongoing since July 2026",
+          role: "Founder / hands-on practitioner",
+          tools: ["GA4","Search Console","Substack","Payhip"],
+          action: [
+            "Run a weekly content plan across a website, a Substack newsletter, and (paused) social, with SEO basics on every post.",
+            "Published three ebooks on a Payhip store and promoted them on four platforms.",
+            "Built a private dashboard to track GA4 and Search Console data, reviewed weekly to decide what to fix next.",
+            "Use AI for drafting; I approve everything before it goes out.",
+            "Deliberately paused social posting to stabilize the website, newsletter, and ebook pipeline first."
+          ],
+          resultHead: "24+ posts published, weekly newsletter running, 3 ebooks live.",
+          resultDetail: "Traffic and sales are still early — which has been a direct, first-hand lesson in how search visibility and conversion actually connect, not a vanity-metric exercise.",
+          images: [],
+          links: [
+            {label:"Website", href:"https://www.simpletitbit.com", primary:true},
+            {label:"Newsletter", href:"https://simpletitbit.substack.com"},
+            {label:"Ebook store", href:"https://payhip.com/simpletitbit"}
+          ]
+        },
+        {
+          title: "Shipping Products with No-Code AI",
+          outcome: "Directed AI tools to design, build, and deploy 4 live products — I can't write code myself, so every line was generated by AI under my direction.",
+          sub: "No-code AI · built and deployed by directing AI tools, not by writing code",
+          role: "Product owner & tester (AI tools generated all the code; I directed the work and did the QA)",
+          tools: ["Claude","GitHub","Render","Namecheap"],
+          action: [
+            "Described what was needed in plain language and directed AI tools (Claude, and Kimi for one app) to build it — I do not write code.",
+            "Tested each version in a browser and on a phone, then sent back fixes for the AI to implement.",
+            "Handled the domain, hosting, GitHub, and redeploy steps with AI guidance.",
+            "Kept written guides so any AI tool can continue the work."
+          ],
+          resultHead: "4 live products shipped, with no code written by hand.",
+          resultDetail: "ZenPen (e-commerce storefront), FalahTrust (nonprofit site), ZetClass (school administration platform), and Zetranova Portal (finance/inventory/payroll). Two more — StockSafe and SafeRent — are still under development/review and not yet public.",
+          built: [
+            "ZenPen: an online store for electronics, fashion and beauty, live on its own domain (zenpengh.com), with code on GitHub.",
+            "FalahTrust: a nonprofit website live on Render, with code on GitHub.",
+            "ZetClass: a school administration and records platform, deployed on Render from GitHub.",
+            "Zetranova Portal: a finance, inventory and payroll portal, deployed on Render from GitHub.",
+            "StockSafe and SafeRent: still under development/review, not yet live."
+          ],
+          images: [],
+          links: [
+            {label:"ZenPen site", href:"https://zenpengh.com", primary:true},
+            {label:"FalahTrust site", href:"https://falahtrust-website.onrender.com"},
+            {label:"Zetranova Portal", href:"https://zetranova-finance-portal.onrender.com"}
+          ]
+        }
       ]
     },
     {
-      title: "Simple Titbit",
-      outcome: "Building a content + ebook business from zero audience and zero budget — and tracking honestly what is and isn't working.",
-      sub: "Digital marketing & e-commerce · ongoing since July 2026",
-      role: "Founder / hands-on practitioner",
-      tools: ["GA4","Search Console","Substack","Payhip"],
-      action: [
-        "Run a weekly content plan across a website, a Substack newsletter, and (paused) social, with SEO basics on every post.",
-        "Published three ebooks on a Payhip store and promoted them on four platforms.",
-        "Built a private dashboard to track GA4 and Search Console data, reviewed weekly to decide what to fix next.",
-        "Use AI for drafting; I approve everything before it goes out.",
-        "Deliberately paused social posting to stabilize the website, newsletter, and ebook pipeline first."
-      ],
-      resultHead: "24+ posts published, weekly newsletter running, 3 ebooks live.",
-      resultDetail: "Traffic and sales are still early — which has been a direct, first-hand lesson in how search visibility and conversion actually connect, not a vanity-metric exercise.",
-      images: [],
-      links: [
-        {label:"Website", href:"https://www.simpletitbit.com", primary:true},
-        {label:"Newsletter", href:"https://simpletitbit.substack.com"},
-        {label:"Ebook store", href:"https://payhip.com/simpletitbit"}
-      ]
-    },
-    {
-      title: "Shipping Products with No-Code AI",
-      outcome: "Directed AI tools to design, build, and deploy 4 live products — I can't write code myself, so every line was generated by AI under my direction.",
-      sub: "No-code AI · built and deployed by directing AI tools, not by writing code",
-      role: "Product owner & tester (AI tools generated all the code; I directed the work and did the QA)",
-      tools: ["Claude","GitHub","Render","Namecheap"],
-      action: [
-        "Described what was needed in plain language and directed AI tools (Claude, and Kimi for one app) to build it — I do not write code.",
-        "Tested each version in a browser and on a phone, then sent back fixes for the AI to implement.",
-        "Handled the domain, hosting, GitHub, and redeploy steps with AI guidance.",
-        "Kept written guides so any AI tool can continue the work."
-      ],
-      resultHead: "4 live products shipped, with no code written by hand.",
-      resultDetail: "ZenPen (e-commerce storefront), FalahTrust (nonprofit site), ZetClass (school administration platform), and Zetranova Portal (finance/inventory/payroll). Two more — StockSafe and SafeRent — are still under development/review and not yet public.",
-      built: [
-        "ZenPen: an online store for electronics, fashion and beauty, live on its own domain (zenpengh.com), with code on GitHub.",
-        "FalahTrust: a nonprofit website live on Render, with code on GitHub.",
-        "ZetClass: a school administration and records platform, deployed on Render from GitHub.",
-        "Zetranova Portal: a finance, inventory and payroll portal, deployed on Render from GitHub.",
-        "StockSafe and SafeRent: still under development/review, not yet live."
-      ],
-      images: [],
-      links: [
-        {label:"ZenPen site", href:"https://zenpengh.com", primary:true},
-        {label:"FalahTrust site", href:"https://falahtrust-website.onrender.com"},
-        {label:"Zetranova Portal", href:"https://zetranova-finance-portal.onrender.com"}
+      heading: "Automation / Agentic AI",
+      lead: "Workflow automations and agentic pipelines I have built and tested. More workflows will be added here as they go live.",
+      projects: [
+        {
+          title: "Smart Lead Router — Multi-Form Lead Capture, AI Triage & CRM Automation",
+          outcome: "One n8n workflow that captures inquiries from two differently structured forms, normalizes them into a single schema, adds AI summary + urgency via Gemini, and pushes enriched leads to HubSpot and Slack — with an error fallback.",
+          sub: "Automation & agentic AI · n8n + Gemini + HubSpot",
+          role: "Builder / automation designer",
+          tools: ["n8n","Tally Webhooks","JavaScript","Google Gemini 2.5 Flash","HubSpot CRM v3","Slack API","Gmail API"],
+          action: [
+            "Set up two secured Tally webhooks (Header Auth: X-Webhook-Secret) so both Real Estate and Hospitality forms feed one workflow.",
+            "Used an n8n Switch node on formName to route each form into its own parallel branch.",
+            "Normalized mismatched payloads (e.g. 'Property Budget' vs 'Price Range') with two Set nodes into a unified 5-field schema.",
+            "Wrote a Code node that cleans raw_budget and outputs a budget_tier (low/mid/high/unknown) without crashing on blank or non-numeric input.",
+            "Called Google Gemini 2.5 Flash via HTTP Request for ai_summary + urgency, then flattened the response with a Parse node.",
+            "Pushed enriched leads in parallel to HubSpot CRM v3 Contacts (Bearer upsert) and a Slack channel routed by lead_type.",
+            "Added a separate Error Workflow (Error Trigger → Gmail alert) so failures like HubSpot downtime are caught, not silently lost."
+          ],
+          resultHead: "End-to-end lead routing with AI triage and a safety net.",
+          resultDetail: "Heterogeneous form schemas are normalized automatically, high-urgency leads are flagged, and CRM/Slack delivery failures trigger a fallback alert instead of dropping the lead.",
+          images: [],
+          links: [
+            {label:"Workflow repo", href:"https://github.com/elyascareers/elyas-project", primary:true}
+          ]
+        }
       ]
     }
   ],
@@ -259,7 +296,7 @@ DATA.skills.forEach(g => {
 });
 document.getElementById('skills-root').innerHTML = skillsHtml;
 
-document.getElementById('projects-root').innerHTML = DATA.projects.map(p => `
+const renderCard = p => `
   <div class="card">
     <h3>${esc(p.title)}</h3>
     <p class="outcome">${esc(p.outcome)}</p>
@@ -269,7 +306,13 @@ document.getElementById('projects-root').innerHTML = DATA.projects.map(p => `
     <div class="star"><b>Result</b><p><span class="result-head">${esc(p.resultHead)}</span> ${esc(p.resultDetail)}</p>${p.built&&p.built.length?block(p.built):''}</div>
     ${p.images&&p.images.length?`<div class="charts">${p.images.map(s=>`<img loading="lazy" src="${esc(s)}" alt="${esc(p.title)} screenshot">`).join('')}</div>`:''}
     <div class="btns">${p.links.map(l=>`<a class="btn ${l.primary?'primary':''}" href="${esc(l.href)}"${isExternal(l.href)?' target="_blank" rel="noopener noreferrer"':''}>${esc(l.label)}${isExternal(l.href)?' <span aria-hidden="true">&#8599;</span>':''}</a>`).join('')}</div>
-  </div>`).join('');
+  </div>`;
+
+document.getElementById('projects-root').innerHTML = DATA.projectGroups.map(g => `
+  <h3 class="group-head">${esc(g.heading)}</h3>
+  ${g.lead ? `<p class="group-lead">${esc(g.lead)}</p>` : ''}
+  ${g.projects.map(renderCard).join('')}
+`).join('');
 
 document.getElementById('about-root').innerHTML = DATA.about.map(t=>`<p>${esc(t)}</p>`).join('');
 
