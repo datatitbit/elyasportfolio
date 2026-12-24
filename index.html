@@ -238,30 +238,84 @@ const DATA = {
       ]
     },
     {
-      heading: "Automation / Agentic AI",
-      lead: "Workflow automations and agentic pipelines I have built and tested. More workflows will be added here as they go live.",
+      heading: "AI Orchestration & Harnessing",
+      lead: "Practical no-code/low-code AI work centered on Claude, paired with Gemini and Google AI for reporting and workspace drafting, plus lighter cross-checks in ChatGPT, DeepSeek, and Grok. Focused on real tools with human approval gates before anything publishes or sends.",
       projects: [
         {
-          title: "Smart Lead Router — Multi-Form Lead Capture, AI Triage & CRM Automation",
-          outcome: "One n8n workflow that captures inquiries from two differently structured forms, normalizes them into a single schema, adds AI summary + urgency via Gemini, and pushes enriched leads to HubSpot and Slack — with an error fallback.",
-          sub: "Automation & agentic AI · n8n + Gemini + HubSpot",
-          role: "Builder / automation designer",
-          tools: ["n8n","Tally Webhooks","JavaScript","Google Gemini 2.5 Flash","HubSpot CRM v3","Slack API","Gmail API"],
+          title: "Multi-Model Drafting, Connectors & MCP Reference Workflows",
+          outcome: "Repeatable AI orchestration across Claude, Gemini/Google AI, and live connectors—keeping human review gates intact and separating live builds from draft or paused work.",
+          sub: "No-code / low-code AI · Live vs. draft/paused scope",
+          role: "Orchestration & workflow builder",
+          tools: ["Claude","Gemini / Google AI","ChatGPT","DeepSeek","Grok","n8n","MCP"],
           action: [
-            "Set up two secured Tally webhooks (Header Auth: X-Webhook-Secret) so both Real Estate and Hospitality forms feed one workflow.",
-            "Used an n8n Switch node on formName to route each form into its own parallel branch.",
-            "Normalized mismatched payloads (e.g. 'Property Budget' vs 'Price Range') with two Set nodes into a unified 5-field schema.",
-            "Wrote a Code node that cleans raw_budget and outputs a budget_tier (low/mid/high/unknown) without crashing on blank or non-numeric input.",
-            "Called Google Gemini 2.5 Flash via HTTP Request for ai_summary + urgency, then flattened the response with a Parse node.",
-            "Pushed enriched leads in parallel to HubSpot CRM v3 Contacts (Bearer upsert) and a Slack channel routed by lead_type.",
-            "Added a separate Error Workflow (Error Trigger → Gmail alert) so failures like HubSpot downtime are caught, not silently lost."
+            "Primary & cross-check models: Claude for structured build/review loops; Gemini and Google AI for reporting and drafting; ChatGPT, DeepSeek, and Grok for selective comparison.",
+            "Live connectors & MCP: operated Google Drive, Gmail, GitHub, Canva, and Metricool integrations alongside MCP local file operations (working around sync constraints).",
+            "RAG-style reference docs: maintained versioned knowledge-base and brand-rule files with approval controls, plus hands-on debugging (such as fixing deployment/path issues)."
           ],
-          resultHead: "End-to-end lead routing with AI triage and a safety net.",
-          resultDetail: "Heterogeneous form schemas are normalized automatically, high-urgency leads are flagged, and CRM/Slack delivery failures trigger a fallback alert instead of dropping the lead.",
+          resultHead: "Honest, auditable capability boundary.",
+          resultDetail: "Clearly distinguishes published n8n workflows, live site/dashboard work, and draft/paused items (such as earlier Make.com/Zapier plans) with no autonomy overclaims.",
+          built: [],
+          images: [],
+          links: []
+        }
+      ]
+    },
+    {
+      heading: "Automation / Agentic AI",
+      lead: "Published and tested n8n workflows with human-in-the-loop controls, fallbacks, and audit logging.",
+      projects: [
+        {
+          title: "01 Smart Lead Router",
+          outcome: "n8n lead routing, qualification, and human-in-the-loop review across multi-source intake with schema normalization and fallback alerts.",
+          sub: "Automation & agentic AI · n8n + Gemini + CRM/Slack",
+          role: "Builder / automation designer",
+          tools: ["n8n","Webhooks","JavaScript","Gemini","CRM API","Slack","Gmail"],
+          action: [
+            "Captured and normalized heterogeneous form payloads into a unified schema.",
+            "Scored qualification and urgency with Gemini and routed records with human-in-the-loop review.",
+            "Added error-handling alerts so CRM or messaging failures are surfaced rather than dropped."
+          ],
+          resultHead: "Preserved core lead-routing workflow with safer review gates.",
+          resultDetail: "Keeps qualification, enrichment, and failure alerts intact without exposing internal IDs or credentials.",
+          built: [],
           images: [],
           links: [
             {label:"Workflow repo", href:"https://github.com/elyascareers/elyas-project", primary:true}
           ]
+        },
+        {
+          title: "02 Channel Pulse Reporter",
+          outcome: "Scheduled GSC and GA4 reporting with week-over-week anomaly detection, Gemini summaries, Sheets fallback, Notion logging, and Slack alerts.",
+          sub: "Automation & agentic AI · GSC + GA4 + n8n + Notion/Slack",
+          role: "Builder / automation designer",
+          tools: ["n8n","Google Search Console","GA4","Gemini","Google Sheets","Notion","Slack"],
+          action: [
+            "Pulled scheduled GSC and GA4 metrics and computed week-over-week anomaly checks.",
+            "Generated concise Gemini summaries with a Google Sheets fallback path.",
+            "Logged runs to Notion and dispatched Slack alerts."
+          ],
+          resultHead: "Repeatable search and analytics digest with resilient fallbacks.",
+          resultDetail: "Surfaces channel shifts on schedule without manual spreadsheet assembly.",
+          built: [],
+          images: [],
+          links: []
+        },
+        {
+          title: "03 Support Triage Agent",
+          outcome: "Published n8n email support workflow with Gmail trigger, ticket normalization, Supabase deduplication/claiming, Gemini + Notion-grounded AI triage, output parsing, conditional Gmail HITL approval (Google Drive help-guide PDF on approval or rejection logging), auto-send fallback, and Slack audit/notification branches.",
+          sub: "Automation & agentic AI · n8n + Gmail + Supabase + Gemini + Notion",
+          role: "Builder / automation designer",
+          tools: ["n8n","Gmail","Supabase","Gemini","Notion","Google Drive","Slack"],
+          action: [
+            "Normalized incoming Gmail tickets and ran Supabase deduplication and ticket claiming.",
+            "Triaged tickets with a Gemini AI Agent connected to Notion search and defensive output parsing.",
+            "Routed through conditional Gmail HITL approval (attaching a Google Drive help-guide PDF on approval or logging rejections), with an auto-send fallback and Slack audit/notification branches."
+          ],
+          resultHead: "Published support triage pipeline with human approval and auditability.",
+          resultDetail: "Prevents duplicate handling and unreviewed sends while omitting internal IDs and credentials.",
+          built: [],
+          images: [],
+          links: []
         }
       ]
     }
