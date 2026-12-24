@@ -1,15 +1,15 @@
-# Elyas Zulqarnain - Portfolio
+# Elyas Zulqarnain — Portfolio
 
-Source files for my portfolio site: https://elyasprofile.onrender.com
+Live site: https://onrender.com
 
-## Projects in this repository
+## Overview
+Source files for my portfolio site, maintained in `index.html` (`DATA` object at the top of the `<script>` tag).
 
-| Folder | Project |
-|---|---|
-| `data-analytics/` | Cyclistic Bike-Share Analysis, Google Data Analytics capstone (Power BI) |
-| `digital-marketing/` | Customer Segmentation (RFM), a learning project (Power BI) |
-| `ai-project/` | Working with AI: how I use AI tools in practice |
+## Portfolio Sections
+- **Projects:** Cyclistic Bike-Share Analysis, Simple Titbit, and Shipping Products with No-Code AI (4 live products deployed; 2 under development/review).
+- **AI Orchestration & Harnessing:** Multi-model drafting, live connectors/MCP, and human approval gates.
+- **Automation / Agentic AI:** 01 Smart Lead Router, 02 Channel Pulse Reporter, and 03 Support Triage Agent.
 
-`index.html` is the portfolio page itself. Its text content is in the `DATA` block at the top of the script.
-
-Contact: elyas.careers@gmail.com
+## Contact
+- Email: elyas.careers@gmail.com
+- GitHub: https://github.com
